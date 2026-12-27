@@ -160,7 +160,7 @@ export function GeneratorForm() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" data-hide-chat>
       {USE_BRAND_PROFILES && <BrandProfileBar />}
 
       <section className="space-y-4">
@@ -221,7 +221,13 @@ export function GeneratorForm() {
       </section>
 
       <section className="space-y-3">
-        <Label>Style Visual</Label>
+        <div className="space-y-1">
+          <Label>Style Visual</Label>
+          <p className="text-xs text-muted-foreground">
+            Gambar di bawah adalah contoh gaya. Hasil akhir menyesuaikan topik
+            dan AI yang Anda pakai.
+          </p>
+        </div>
         <StylePresetGrid />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
