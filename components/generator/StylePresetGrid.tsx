@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { Check } from "lucide-react";
 import { motion } from "framer-motion";
 import {
@@ -70,16 +71,25 @@ function PresetCard({
       whileTap={{ scale: 0.97 }}
       title={preset.bestFor ? `Best for: ${preset.bestFor}` : undefined}
       className={cn(
-        "group relative rounded-xl border text-left p-3 transition-all overflow-hidden",
+        "group relative flex flex-col rounded-xl border text-left p-3 transition-all overflow-hidden",
         isActive
           ? "border-banana ring-2 ring-banana/40 shadow-[0_0_28px_-12px_rgba(250,204,21,0.7)]"
           : "border-border hover:border-banana/40",
       )}
     >
+      {/* The gradient stays underneath as the placeholder while the image loads. */}
       <div
-        className="h-16 sm:h-20 w-full rounded-lg mb-2.5"
+        className="relative aspect-[4/5] w-full overflow-hidden rounded-lg mb-2.5"
         style={{ background: preset.gradient }}
-      />
+      >
+        <Image
+          src={`/styles/${preset.id}.webp`}
+          alt=""
+          fill
+          unoptimized
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+      </div>
       <div className="space-y-0.5">
         <p className="font-semibold text-sm leading-tight">{preset.name}</p>
         <p className="text-[11px] text-muted-foreground leading-snug line-clamp-2">
